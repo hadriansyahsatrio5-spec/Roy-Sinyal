@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roy Society Sinyal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--line:#364358;--mute:#98a0ad;--gold:#cda75e;--up:#35d08a;--down:#ff6565}
+*{box-sizing:border-box}
+body{margin:0;background:#111824;color:#f4f4f6;font:16px/1.5 Barlow,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:520px;margin:auto;padding:0 14px 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--gold)}
+h1{font:700 22px Cinzel,Georgia,serif;margin:0;color:var(--gold)}header small{color:var(--mute)}
+button{font:inherit;color:inherit;background:#1d2736;border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+nav button[aria-pressed=true]{border-color:var(--gold);background:#3b3025;color:#f0d59a}
+section{background:linear-gradient(145deg,#263145,#19212f);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2{margin:0;font-size:28px}h3{margin:12px 0 6px;font-size:17px}ul{margin:0;padding-left:18px}
+#badge{background:#171a1f;border-radius:20px;padding:4px 12px;font-size:14px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.box{background:#171a1f;border-radius:12px;padding:10px 12px}
+.box span{display:block;color:var(--mute);font-size:13px}.box b{font-size:21px;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo b{display:block;font-size:21px}
+#chart{height:340px;margin-top:10px}body[data-view=chart] #chart{height:65vh}
+[hidden]{display:none!important}
+footer{font-size:13px;color:var(--mute);margin-top:14px}a{color:inherit}
+.row h2{display:inline}.pair{color:var(--mute);font-weight:600}#badge{text-transform:uppercase}#badge::before{content:"● "}
+.signal{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.two b{font-size:19px}
+#note{color:#ffd166;font-size:13px;margin:8px 0 0}
+.gauge{grid-column:2;grid-row:1/span 2;border:1px solid #6b5a34;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 4px}
+.gauge strong{color:var(--gold);font-size:12px}.gauge span{color:var(--mute);font-size:12px}
+#ring{width:80px;height:80px;border-radius:50%;margin:8px 0;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p,0)*1%),#303034 0)}
+#ring i{width:62px;height:62px;border-radius:50%;background:#1d2534;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:20px;color:var(--gold)}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px}.tps span{display:block;color:var(--gold);font-size:13px;font-weight:700}.tps b{font-size:18px}
+.hist{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>ROY SOCIETY</h1><small>Trade Learn Grow Together</small></div><button id="bell">🔔 Bunyi</button></header>
+<p id="status" style="text-align:center;color:var(--mute);font-size:14px;margin:10px 0 0">Memuat data…</p>
+<a href="https://t.me/RoySociety" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#229ed9;color:#fff;font-weight:700;border-radius:14px;padding:12px;margin-top:12px">Gabung Grup Telegram</a>
+<nav><button data-v="home" aria-pressed="true">Home</button><button data-v="news" aria-pressed="false">News</button><button data-v="chart" aria-pressed="false">Chart</button></nav>
+
+<section data-in="home">
+<div class="row"><div><h2 id="side">–</h2> <span class="pair">XAUUSD</span></div><span id="badge">–</span></div>
+<small id="when"></small>
+<div class="signal">
+<div class="box"><div class="two"><div><span>ENTRY 1</span><b id="e1">–</b></div><div><span>ENTRY 2</span><b id="e2">–</b></div></div><p id="note" hidden></p></div>
+<div class="gauge"><strong>PROBABILITY TP1</strong><div id="ring"><i id="pct">–</i></div><span id="pn"></span></div>
+<div class="box"><div class="two"><div><span>STOP LOSS</span><b id="sl" class="down">–</b></div><div><span>PNL</span><b id="pnl">–</b></div></div></div>
+</div>
+<div class="tps"><div><span>TP1</span><b id="tp1">–</b></div><div><span>TP2</span><b id="tp2">–</b></div><div><span>TP3</span><b id="tp3">–</b></div></div>
+<div id="why"></div>
+</section>
+<section data-in="home"><b style="color:#cda75e">Histori Signal TP</b><div id="history">Belum ada data.</div></section>
+<section data-in="home chart"><b>Live Chart XAUUSD (M5)</b><div id="chart"></div></section>
+<section data-in="news" hidden><h3>Berita emas</h3><div id="headlines" style="height:520px"></div></section>
+<section data-in="news" hidden><h3>Kalender ekonomi USD</h3><div id="calendar" style="height:450px"></div></section>
+<footer>Untuk edukasi, bukan jaminan profit.<br>Chart oleh <a href="https://www.tradingview.com/">TradingView</a>.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const chart=LightweightCharts.createChart($('chart'),{autoSize:true,layout:{attributionLogo:false,background:{color:'#111317'},textColor:'#98a0ad'},grid:{vertLines:{color:'#222833'},horzLines:{color:'#222833'}},handleScroll:{vertTouchDrag:false},timeScale:{timeVisible:true}});
+const series=chart.addCandlestickSeries();
+const fill='rgba(76,125,255,.28)',none='rgba(0,0,0,0)';
+const zone=chart.addBaselineSeries({topFillColor1:fill,topFillColor2:fill,bottomFillColor1:fill,bottomFillColor2:fill,topLineColor:none,bottomLineColor:none,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
+let lines=[],audio,lastKey='',newsLoaded=false;
+
+function widget(id,name,cfg){
+  const s=document.createElement('script');
+  s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+name+'.js';
+  s.async=true;
+  s.textContent=JSON.stringify({colorTheme:'dark',locale:'id',width:'100%',height:'100%',...cfg});
+  const w=document.createElement('div');w.className='tradingview-widget-container';w.style.height='100%';
+  w.append(s);$(id).append(w);
+}
+$('bell').onclick=()=>{audio=new AudioContext();$('bell').textContent='🔔 Aktif'};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  const v=b.dataset.v;document.body.dataset.view=v;
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('[data-in]').forEach(e=>e.hidden=!e.dataset.in.split(' ').includes(v));
+  if(v==='news'&&!newsLoaded){
+    newsLoaded=true;
+    widget('headlines','timeline',{feedMode:'symbol',symbol:'OANDA:XAUUSD',displayMode:'regular'});
+    widget('calendar','events',{countryFilter:'us',importanceFilter:'0,1'});
+  }
+});
+
+async function load(){
+  try{
+    const d=await (await fetch('/api/data')).json();
+    if(d.error)throw new Error(d.error);
+    series.setData(d.candles.map(x=>({...x,time:x.time+25200}))); // jam WIB
+    $('status').textContent=d.status+'. Harga: '+d.candles.at(-1).close.toFixed(2);
+    const g=d.last;
+    $('side').textContent=d.holiday?'LIBUR':g?g.side:'NO TRADE';
+    $('side').className=g&&!d.holiday?(g.side==='BUY'?'up':'down'):'';
+    $('badge').textContent=d.holiday?'Pasar libur':g?(g.open&&!g.hit?'Active':g.state):'Menunggu';
+    $('when').textContent=g?'Sinyal '+new Date(g.time*1000+300000).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' WIB':'';
+    const set=(id,v)=>$(id).textContent=g?v.toFixed(2):'–';
+    set('e1',g&&g.entry);set('e2',g&&g.entry2);set('sl',g&&g.sl);
+    ['tp1','tp2','tp3'].forEach((k,i)=>{set(k,g&&g[k]);if(g&&g.hit>i)$(k).textContent+=' ✅'});
+    $('pnl').textContent=g?g.pips.toFixed(1)+' pips':'–';
+    $('pnl').className=g?(g.pips>=0?'up':'down'):'';
+    $('note').hidden=!(g&&g.open&&g.hit);
+    if(g)$('note').textContent='ⓘ Boleh TP sebagian / BE di '+g.entry.toFixed(2);
+    const pr=g&&g.prob||d.stats, ok=pr&&pr.n>=20;
+    $('ring').style.setProperty('--p',ok?pr.tp1:0);
+    $('pct').textContent=ok?pr.tp1+'%':'–';
+    $('pn').textContent=ok?'TP1 sebelum SL · '+pr.n+' sinyal':'Data belum cukup';
+    $('why').innerHTML=g&&g.reason?'<h3>Alasan entry</h3><ul>'+g.reason.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'';
+
+    const tp=(d.history||[]).filter(h=>h.hit>0).slice(-10).reverse();
+    $('history').innerHTML=tp.length?tp.map(h=>'<div class="row hist"><span>'+new Date(h.time*1000+300000).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · <b class="'+(h.side==='BUY'?'up':'down')+'">'+h.side+'</b> '+h.entry.toFixed(2)+'</span><b class="up">TP'+h.hit+' ✅</b></div>').join(''):'Belum ada data.';
+
+    // area entry: dari Entry 1 sampai Entry 2, mulai saat sinyal muncul
+    if(g){
+      zone.applyOptions({baseValue:{type:'price',price:g.entry2}});
+      zone.setData(d.candles.filter(x=>x.time>=g.time).map(x=>({time:x.time+25200,value:g.entry})));
+    }else zone.setData([]);
+    lines.forEach(l=>series.removePriceLine(l));
+    const levels=d.holiday?[]:g?[['Entry 1',g.entry,'#4c7dff'],['Entry 2',g.entry2,'#4c7dff'],['SL',g.sl,'#ff6565'],['TP1'+(g.hit>=1?' ✅':''),g.tp1,'#35d08a'],['TP2'+(g.hit>=2?' ✅':''),g.tp2,'#35d08a'],['TP3'+(g.hit>=3?' ✅':''),g.tp3,'#35d08a']]
+      :[['Support',d.support,'#cda75e'],['Resistance',d.resistance,'#cda75e']];
+    lines=levels.filter(l=>l[1]!==null).map(([title,price,color])=>series.createPriceLine({title,price,color,lineWidth:1}));
+
+    const key=g&&g.open?g.side+g.time:'';
+    if(key&&key!==lastKey&&audio){const o=audio.createOscillator();o.connect(audio.destination);o.start();o.stop(audio.currentTime+.4)}
+    lastKey=key;
+  }catch(e){$('status').textContent='Gagal memuat: '+e.message}
+}
+load();setInterval(load,120000);
+</script>
+</body>
+</html>
