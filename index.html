@@ -77,7 +77,8 @@ OneSignalDeferred.push(async function(OneSignal){
 <div id="why"></div>
 </section>
 <section data-in="home"><b style="color:#cda75e">Histori Signal TP</b><div id="history">Belum ada data.</div></section>
-<section data-in="home chart"><b>Live Chart XAUUSD (M5)</b><div id="chart"></div></section>
+<section data-in="home chart"><b>Harga Real-time (TradingView)</b><div id="live" style="height:400px"></div></section>
+<section data-in="home chart"><b>Chart Sinyal XAUUSD (M5)</b><div id="chart"></div></section>
 <section data-in="news" hidden><h3>Berita emas</h3><div id="headlines" style="height:520px"></div></section>
 <section data-in="news" hidden><h3>Kalender ekonomi USD</h3><div id="calendar" style="height:450px"></div></section>
 <footer>Untuk edukasi, bukan jaminan profit.<br>Chart oleh <a href="https://www.tradingview.com/">TradingView</a>.</footer>
@@ -153,7 +154,8 @@ async function load(){
     lastKey=key;
   }catch(e){$('status').textContent='Gagal memuat: '+e.message}
 }
-load();setInterval(load,120000);
+widget('live','advanced-chart',{symbol:'OANDA:XAUUSD',interval:'5',timezone:'Asia/Jakarta',theme:'dark',autosize:true,hide_top_toolbar:true,allow_symbol_change:false});
+load();setInterval(load,60000);
 </script>
 </body>
 </html>
